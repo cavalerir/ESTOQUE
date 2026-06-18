@@ -1,0 +1,90 @@
+/* Em: src/pages/Clientes.css */
+.clientes-container {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.clientes-container h1 {
+  margin-top: 0;
+}
+
+.cliente-form {
+  display: grid; /* Usar grid para melhor alinhamento */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+  align-items: flex-end; /* Alinha os itens na base */
+}
+
+.cliente-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cliente-form .form-actions {
+  display: flex;
+  gap: 10px;
+  /* Ocupa a última coluna do grid se houver espaço */
+  grid-column: -1; 
+  justify-self: flex-end;
+}
+
+.cliente-form button {
+  padding: 10px 15px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap; /* Impede que o texto quebre */
+}
+
+.cliente-form button[type="submit"] {
+  background-color: #27ae60;
+  color: white;
+}
+
+.clientes-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.clientes-table th, .clientes-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.clientes-table th {
+  background-color: #f9f9f9;
+}
+
+.clientes-table .actions {
+  display: flex;
+  gap: 10px;
+}
+
+.clientes-table .actions button {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.clientes-table .actions button.delete {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.error-message {
+  color: #c0392b;
+  background-color: #fbeae5;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  border: 1px solid #e74c3c;
+}

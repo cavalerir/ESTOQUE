@@ -1,0 +1,267 @@
+/* Em: src/pages/Vendas.css */
+/* ... (todo o CSS existente até .botoes-acao) ... */
+.vendas-container {
+  display: flex;
+  gap: 20px;
+  height: calc(100vh - 140px); /* Altura da viewport menos header e footer */
+}
+.painel-produtos, .painel-carrinho {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+.painel-produtos {
+  flex: 3; /* Ocupa 3 partes do espaço */
+}
+.painel-carrinho {
+  flex: 4; /* Ocupa 4 partes do espaço */
+}
+.painel-produtos h3, .painel-carrinho h3 {
+  padding: 15px 20px;
+  margin: 0;
+  border-bottom: 1px solid #eee;
+  font-size: 1.2rem;
+  color: #333;
+}
+.pesquisa-input {
+  width: calc(100% - 40px);
+  padding: 10px;
+  margin: 20px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+.lista-produtos {
+  overflow-y: auto;
+  flex-grow: 1;
+}
+/* Estilos da tabela de produtos ainda necessários */
+.lista-produtos table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.lista-produtos th, .lista-produtos td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+.lista-produtos th {
+  background-color: #f9f9f9;
+  font-weight: 600;
+  color: #555;
+  position: sticky;
+  top: 0;
+}
+.lista-produtos tbody tr {
+  cursor: pointer;
+}
+.lista-produtos tbody tr:hover {
+  background-color: #f0f8ff;
+}
+/* ESTILOS PARA O CARRINHO FLEXBOX */
+.lista-carrinho-flex {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.cart-body {
+  overflow-y: auto; /* Permite scroll apenas nos itens, não no cabeçalho */
+}
+.cart-row {
+  display: flex;
+  align-items: center; /* A magia do alinhamento vertical! */
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  width: 100%;
+  box-sizing: border-box;
+}
+.cart-row.header {
+  background-color: #f9f9f9;
+  font-weight: 600;
+  color: #555;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.cart-col {
+  padding: 0 8px; /* Espaçamento lateral para cada coluna */
+  box-sizing: border-box;
+}
+.col-produto {
+  flex: 1 1 0; 
+  min-width: 120px;
+}
+.col-qtd {
+  flex: 0 0 120px; 
+  display: flex;
+  justify-content: center;
+}
+.col-preco {
+  flex: 0 0 110px;
+}
+.col-subtotal {
+  flex: 0 0 160px; 
+}
+.col-acoes {
+  flex: 0 0 180px;
+  display: flex;
+  justify-content: flex-end;
+}
+.cart-row.header .col-qtd {
+  display: flex;
+  justify-content: center;
+}
+.rodape-carrinho {
+  padding: 20px;
+  border-top: 1px solid #eee;
+  background-color: #f9f9f9;
+}
+
+/* --- NOVOS ESTILOS PARA O SUMÁRIO DA VENDA --- */
+.sumario-venda {
+  margin-bottom: 20px;
+}
+
+.linha-sumario {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 1.1rem;
+}
+
+.linha-sumario.desconto span {
+  color: #e74c3c;
+}
+
+.linha-sumario.total {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2c3e50;
+  border-top: 2px solid #ddd;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.botoes-acao {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.botoes-acao button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* --- NOVO ESTILO PARA O BOTÃO DE DESCONTO TOTAL --- */
+.btn-desconto-total {
+  background-color: #9b59b6; /* Roxo */
+  color: white;
+  margin-right: auto; /* Empurra este botão para a esquerda */
+}
+
+.btn-desconto-total:hover {
+  background-color: #8e44ad;
+}
+
+.btn-finalizar {
+  background-color: #27ae60;
+  color: white;
+}
+.btn-finalizar:hover {
+  background-color: #229954;
+}
+
+.btn-finalizar:disabled, .btn-desconto-total:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
+.btn-limpar {
+  background-color: #f1c40f;
+  color: #333;
+}
+.btn-limpar:hover {
+  background-color: #d4ac0d;
+}
+
+/* ... (restante do CSS existente) ... */
+.btn-remover {
+  background-color: #e74c3c;
+  color: white;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.btn-remover:hover {
+  background-color: #c0392b;
+}
+.mensagem {
+  text-align: center;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+}
+.mensagem.erro {
+  background-color: #fbeae5;
+  color: #c0392b;
+}
+.mensagem.sucesso {
+  background-color: #eaf7ea;
+  color: #229954;
+}
+.quantidade-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+.quantidade-controls button {
+  padding: 2px 8px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.desconto-info {
+  font-size: 0.8em;
+  color: #27ae60;
+  margin-left: 5px;
+}
+.actions-carrinho {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-desconto {
+  background-color: #3498db;
+  color: white;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.btn-desconto:hover {
+  background-color: #2980b9;
+}
+@media (max-width: 1024px) {
+  .vendas-container {
+    flex-direction: column; 
+    height: auto; 
+  }
+
+  .painel-produtos, .painel-carrinho {
+    flex: 1; 
+    min-height: 400px; 
+  }
+}

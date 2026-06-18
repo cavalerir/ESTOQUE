@@ -1,0 +1,30 @@
+cd backend
+
+    python -m venv venv
+
+.\venv\Scripts\Activate.ps1
+
+    pip install -r requirements.txt
+
+uvicorn app.main:app --reload
+
+--------------------------------------------
+Remove-Item -Path "node_modules" -Recurse -Force
+Remove-Item -Path "package-lock.json"
+
+npm install
+npm install react-router-dom axios
+
+npm start
+___________________________________________
+
+http://127.0.0.1:8000/usuarios/
+
+{
+  "nome_usuario": "admin",
+  "password": "uma_senha_muito_segura",
+  "nivel_acesso": "admin"
+}
+
+______________________________________________
+https://i.imgur.com/Kx42G2h.jpeg

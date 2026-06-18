@@ -1,0 +1,16 @@
+# Ficheiros de Cache e Sistema
+__pycache__/
+*.pyc
+.DS_Store
+
+# Pasta de dependências do Node.js
+/frontend/node_modules
+
+# Ficheiros de build do frontend
+/frontend/build
+
+# Logs
+*.log
+
+# Bancos de dados locais (opcional, mas recomendado para não partilhar dados sensíveis)
+*.db

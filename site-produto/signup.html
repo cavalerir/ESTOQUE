@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrição - CoopGestor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex flex-col items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-md p-8 space-y-8 bg-white rounded-xl shadow-lg">
+        <div class="text-center">
+             <a href="index.html" class="text-3xl font-bold text-gray-800">
+                Coop<span class="text-blue-600">Gestor</span>
+            </a>
+            <h2 id="signup-title" class="mt-4 text-2xl font-bold text-gray-900">
+                Crie a Sua Conta
+            </h2>
+            <p class="mt-2 text-gray-600">
+                Está a um passo de otimizar a sua gestão.
+            </p>
+        </div>
+        
+        <div class="p-4 bg-blue-50 border border-blue-200 rounded-lg text-center">
+            <p id="plan-info" class="text-blue-800 font-medium">Plano selecionado: <span class="font-bold">Profissional</span></p>
+        </div>
+
+        <form class="mt-8 space-y-6" action="#" method="POST">
+            <div class="space-y-4">
+                <div>
+                    <label for="email-address" class="sr-only">Endereço de email</label>
+                    <input id="email-address" name="email" type="email" autocomplete="email" required class="w-full px-4 py-3 border border-gray-300 rounded-md placeholder-gray-500 focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="Endereço de email">
+                </div>
+                <div>
+                    <label for="password" class="sr-only">Senha</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required class="w-full px-4 py-3 border border-gray-300 rounded-md placeholder-gray-500 focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="Senha">
+                </div>
+            </div>
+
+            <div>
+                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Começar o Teste Gratuito
+                </button>
+            </div>
+        </form>
+
+        <p class="text-sm text-center text-gray-500">
+            Já tem uma conta?
+            <a href="app.html" class="font-medium text-blue-600 hover:text-blue-500">
+                Faça o login aqui
+            </a>
+        </p>
+    </div>
+    
+    <footer class="text-center p-4 text-gray-500 text-sm mt-8">
+        <a href="index.html" class="hover:underline">Voltar à página inicial</a>
+        <p class="mt-2">&copy; 2024 CoopGestor. Todos os direitos reservados.</p>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const plan = params.get('plan') || 'profissional'; // Default to professional
+            
+            const planTitle = document.getElementById('signup-title');
+            const planInfo = document.getElementById('plan-info');
+            
+            const capitalizedPlan = plan.charAt(0).toUpperCase() + plan.slice(1);
+            
+            planTitle.textContent = `Inscrição para o Plano ${capitalizedPlan}`;
+            planInfo.innerHTML = `Plano selecionado: <span class="font-bold">${capitalizedPlan}</span>`;
+        });
+    </script>
+
+</body>
+</html>
+
